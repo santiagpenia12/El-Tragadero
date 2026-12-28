@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Tragadero | Cortes, Tradición Taurina y Tortillas Hechas al Momento</title>
+  <meta name="description" content="Restaurante clásico El Tragadero en la Zona Centro de Ciudad Juárez. Cortes al carbón, especialidades taurinas y tortillas de maíz hechas al momento. C. Constitución 179-Sur.">
+
+  <!-- Google Fonts: Tipografía serif clásica (Playfair Display) y sans-serif limpia (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind con la paleta taurina de El Tragadero -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#7A1C1C',
+              dark: '#521010',
+              light: '#9B2828',
+            },
+            charcoal: {
+              DEFAULT: '#1A1715',
+              soft: '#26211E',
+            },
+            ivory: {
+              DEFAULT: '#FAF6F0',
+              dark: '#F0E9DE',
+            },
+            gold: {
+              DEFAULT: '#C89B3C',
+              light: '#DEC073',
+              dark: '#A37B27',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Detalle sutil de línea decorativa dorada para encabezados */
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: "";
+      height: 1px;
+      width: 48px;
+      background-color: #C89B3C;
+      opacity: 0.75;
+    }
+
+    /* Ocultar scrollbar en pestañas móviles manteniendo el desplazamiento */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-crimson selection:text-ivory">
+
+  <!-- Barra superior discreta de horarios -->
+  <div class="bg-crimson-dark text-ivory/90 text-xs sm:text-sm py-2 px-4 text-center border-b border-gold/25">
+    <span class="inline-flex items-center gap-2 font-medium tracking-wide">
+      <span class="w-2 h-2 rounded-full bg-gold inline-block"></span>
+      Abierto Mar–Dom · 11:30 a 18:30 hrs <span class="text-gold/70">|</span> Lunes cerrado
+    </span>
+  </div>
+
+  <!-- Navegación fija (Sticky Header) -->
+  <header class="sticky top-0 z-50 bg-charcoal/95 backdrop-blur-md border-b border-gold/30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo / Nombre -->
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold/70 bg-crimson-dark flex items-center justify-center text-gold font-serif font-bold text-lg shadow-inner">
+            ET
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-lg sm:text-xl font-bold text-ivory tracking-wide group-hover:text-gold transition-colors">
+              El Tragadero
+            </span>
+            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gold/90">
+              Zona Centro · Juárez
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación escritorio -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory/85">
+          <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+          <a href="#especialidades" class="hover:text-gold transition-colors">Especialidades</a>
+          <a href="#menu" class="hover:text-gold transition-colors">Menú</a>
+          <a href="#ubicacion" class="hover:text-gold transition-colors">Ubicación</a>
+          <a href="tel:6566127819" class="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-crimson hover:bg-crimson-light text-ivory border border-gold/40 transition-colors">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            656 612 7819
+          </a>
+        </nav>
+
+        <!-- Botón de menú móvil -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" class="md:hidden p-2 rounded-lg text-ivory hover:text-gold hover:bg-charcoal-soft transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-gold/20 px-4 pt-2 pb-5 space-y-2 shadow-xl">
+      <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-ivory/90 hover:bg-crimson-dark hover:text-gold font-medium">Inicio</a>
+      <a href="#especialidades" class="mobile-link block px-3 py-2.5 rounded-lg text-ivory/90 hover:bg-crimson-dark hover:text-gold font-medium">Especialidades</a>
+      <a href="#menu" class="mobile-link block px-3 py-2.5 rounded-lg text-ivory/90 hover:bg-crimson-dark hover:text-gold font-medium">Menú</a>
+      <a href="#ubicacion" class="mobile-link block px-3 py-2.5 rounded-lg text-ivory/90 hover:bg-crimson-dark hover:text-gold font-medium">Ubicación</a>
+      <a href="tel:6566127819" class="mt-2 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-crimson text-ivory font-semibold border border-gold/40">
+        Llamar al 656 612 7819
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA (HERO) -->
+    <section id="inicio" class="relative min-h-[78vh] sm:min-h-[82vh] flex items-center justify-center overflow-hidden bg-charcoal">
+      <img
+        src="BAB0C617-8AD1-4FB9-A539-D561FDB7CF51.png"
+        alt="Corte T-Bone al carbón con cebollitas, papa asada y tortillas en El Tragadero"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+        onerror="this.style.display='none'; document.getElementById('hero-fallback').classList.remove('hidden');"
+      >
+      <div id="hero-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-crimson-dark via-charcoal to-black">
+        <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#C89B3C 1px, transparent 1px); background-size: 24px 24px;"></div>
+      </div>
+
+      <!-- Overlay oscuro para máxima legibilidad -->
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-crimson-dark/50"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
+        <div class="divider-ornament text-gold uppercase tracking-[0.25em] text-xs sm:text-sm font-semibold mb-5">
+          Ciudad Juárez · Desde el Centro
+        </div>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-ivory tracking-tight drop-shadow-md">
+          El Tragadero
+        </h1>
+        <p class="mt-6 text-base sm:text-xl text-ivory/90 max-w-2xl mx-auto leading-relaxed font-light">
+          Tradición taurina, cortes al carbón y tortillas de maíz hechas al momento en el corazón de Ciudad Juárez.
+        </p>
+
+        <!-- Botones principales -->
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all transform hover:-translate-y-0.5">
+            Ver Menú Completo
+          </a>
+          <a href="tel:6566127819" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-crimson hover:bg-crimson-light text-ivory font-semibold text-sm sm:text-base border border-gold/50 shadow-lg transition-all inline-flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            Llamar (656 612 7819)
+          </a>
+        </div>
+
+        <!-- Nota sutil de ubicación -->
+        <p class="mt-8 text-xs sm:text-sm text-ivory/75">
+          C. Constitución 179-Sur, Centro, 32000 Juárez, Chih.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. GALERÍA / LOS MÁS PEDIDOS -->
+    <section id="especialidades" class="py-16 sm:py-20 bg-ivory-dark border-y border-gold/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-crimson font-semibold uppercase tracking-[0.2em] text-xs sm:text-sm">Los Favoritos de la Plaza</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+            Especialidades de la Casa
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-sm sm:text-base">
+            Cortes servidos al punto, caldillos con sabor casero y tortillas recién bajadas del comal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Tarjeta 1: Corte T-Bone -->
+          <article class="bg-ivory rounded-2xl overflow-hidden shadow-md border border-gold/30 hover:shadow-xl transition-shadow flex flex-col">
+            <div class="relative h-56 bg-gradient-to-br from-crimson-dark to-charcoal flex items-center justify-center overflow-hidden">
+              <img
+                src="BAB0C617-8AD1-4FB9-A539-D561FDB7CF51.png"
+                alt="Corte T-Bone con cebollitas y papa asada"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              >
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-ivory/90">
+                <svg class="w-10 h-10 text-gold mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span class="text-xs font-mono text-gold">BAB0C617-8AD1-4FB9-A539-D561FDB7CF51.png</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-charcoal">Corte T-Bone</h3>
+                <p class="mt-1.5 text-sm text-charcoal/70">Clásico corte asado al carbón, acompañado de papa asada y cebollitas.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                <span class="font-bold text-crimson text-lg">$455 MXN</span>
+                <span class="text-xs font-medium uppercase tracking-wider text-gold-dark">Cortes</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Tortillas de Maíz Hechas al Momento -->
+          <article class="bg-ivory rounded-2xl overflow-hidden shadow-md border border-gold/30 hover:shadow-xl transition-shadow flex flex-col">
+            <div class="relative h-56 bg-gradient-to-br from-crimson-dark to-charcoal flex items-center justify-center overflow-hidden">
+              <img
+                src="50EE0C14-3F60-4061-8F6B-AC8B4B55F1CC.png"
+                alt="Tortillas de maíz hechas al momento"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              >
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-ivory/90">
+                <svg class="w-10 h-10 text-gold mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span class="text-xs font-mono text-gold">50EE0C14-3F60-4061-8F6B-AC8B4B55F1CC.png</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-charcoal">Tortillas al Momento</h3>
+                <p class="mt-1.5 text-sm text-charcoal/70">Nuestro sello de la casa: tortillas de maíz calientitas recién hechas.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                <span class="font-bold text-crimson text-base">De la casa</span>
+                <span class="text-xs font-medium uppercase tracking-wider text-gold-dark">Tradición</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Banderilla / Queso Fundido -->
+          <article class="bg-ivory rounded-2xl overflow-hidden shadow-md border border-gold/30 hover:shadow-xl transition-shadow flex flex-col">
+            <div class="relative h-56 bg-gradient-to-br from-crimson-dark to-charcoal flex items-center justify-center overflow-hidden">
+              <img
+                src="381799BA-6157-4513-8982-E2DEDFB1E900.png"
+                alt="Banderilla y Queso Fundido en Cazuela"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              >
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-ivory/90">
+                <svg class="w-10 h-10 text-gold mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span class="text-xs font-mono text-gold">381799BA-6157-4513-8982-E2DEDFB1E900.png</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-charcoal">Banderilla de Queso</h3>
+                <p class="mt-1.5 text-sm text-charcoal/70">Queso fundido servido en cazuela de barro: natural, chorizo, rajas o mixto.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                <span class="font-bold text-crimson text-lg">$160 MXN</span>
+                <span class="text-xs font-medium uppercase tracking-wider text-gold-dark">Entradas</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 4: Toreo por Chicuelinas / Caldillo -->
+          <article class="bg-ivory rounded-2xl overflow-hidden shadow-md border border-gold/30 hover:shadow-xl transition-shadow flex flex-col">
+            <div class="relative h-56 bg-gradient-to-br from-crimson-dark to-charcoal flex items-center justify-center overflow-hidden">
+              <img
+                src="F22E6F80-BAFD-4988-87EE-8A799A1A815B.png"
+                alt="Toreo por Chicuelinas Caldillo a la ranchera"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              >
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-ivory/90">
+                <svg class="w-10 h-10 text-gold mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span class="text-xs font-mono text-gold">F22E6F80-BAFD-4988-87EE-8A799A1A815B.png</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-charcoal">Toreo por Chicuelinas</h3>
+                <p class="mt-1.5 text-sm text-charcoal/70">Tradicional caldillo a la ranchera servido bien caliente.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between">
+                <span class="font-bold text-crimson text-lg">$360 MXN</span>
+                <span class="text-xs font-medium uppercase tracking-wider text-gold-dark">Especialidades</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENÚ INTERACTIVO CON PESTAÑAS -->
+    <section id="menu" class="py-16 sm:py-24 bg-ivory">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-crimson font-semibold uppercase tracking-[0.2em] text-xs sm:text-sm">La Carta Taurina</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-bold text-charcoal">
+            Nuestro Menú
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-sm sm:text-base">
+            Precios expresados en pesos mexicanos (MXN). Filtra por categoría para explorar la carta.
+          </p>
+        </div>
+
+        <!-- Pestañas de filtro (Scroll horizontal suave en móvil) -->
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8" role="tablist" aria-label="Categorías del menú">
+          <button type="button" data-filter="todo" class="tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-crimson text-ivory border border-gold/50 shadow-sm">
+            Todo
+          </button>
+          <button type="button" data-filter="entradas" class="tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-ivory-dark text-charcoal border border-gold/30 hover:border-crimson hover:text-crimson">
+            Entradas
+          </button>
+          <button type="button" data-filter="cortes" class="tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-ivory-dark text-charcoal border border-gold/30 hover:border-crimson hover:text-crimson">
+            Cortes
+          </button>
+          <button type="button" data-filter="tacos" class="tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-ivory-dark text-charcoal border border-gold/30 hover:border-crimson hover:text-crimson">
+            Tacos
+          </button>
+          <button type="button" data-filter="especialidades" class="tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-ivory-dark text-charcoal border border-gold/30 hover:border-crimson hover:text-crimson">
+            Especialidades
+          </button>
+          <button type="button" data-filter="bebidas" class="tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-ivory-dark text-charcoal border border-gold/30 hover:border-crimson hover:text-crimson">
+            Bebidas
+          </button>
+        </div>
+
+        <!-- Contenedor dinámico del menú -->
+        <div id="menu-container" class="space-y-10">
+          <!-- Las categorías y platillos se renderizan mediante JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN VISÍTANOS (UBICACIÓN, HORARIOS Y FACHADA) -->
+    <section id="ubicacion" class="py-16 sm:py-24 bg-charcoal text-ivory border-t-4 border-crimson">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-gold font-semibold uppercase tracking-[0.2em] text-xs sm:text-sm">Zona Centro</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ivory">
+            Visítanos
+          </h2>
+          <p class="mt-3 text-ivory/75 text-sm sm:text-base">
+            Te esperamos con el carbón encendido y el sabor tradicional de Juárez.
+          </p>
+        </div>
+
+        <div class="bg-charcoal-soft rounded-3xl overflow-hidden shadow-2xl border border-gold/30 grid grid-cols-1 lg:grid-cols-2">
+          <!-- Foto de la fachada / mesa tradicional -->
+          <div class="relative min-h-[280px] sm:min-h-[360px] bg-gradient-to-br from-crimson-dark to-charcoal flex items-center justify-center overflow-hidden">
+            <img
+              src="fachada.jpg"
+              alt="Fachada de El Tragadero en C. Constitución 179-Sur, Zona Centro"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            >
+            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-ivory/90">
+              <svg class="w-12 h-12 text-gold mb-3 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+              <span class="font-serif text-xl text-ivory mb-1">El Tragadero</span>
+              <span class="text-xs font-mono text-gold">fachada.jpg</span>
+            </div>
+          </div>
+
+          <!-- Información de contacto y botones -->
+          <div class="p-8 sm:p-10 lg:p-12 flex flex-col justify-center space-y-7">
+            <div>
+              <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">Dirección</h3>
+              <p class="font-serif text-xl sm:text-2xl text-ivory">
+                C. Constitución 179-Sur<br>
+                Centro, 32000 Juárez, Chih.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-gold/20">
+              <div>
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">Horarios</h3>
+                <ul class="text-sm text-ivory/85 space-y-1.5">
+                  <li class="flex justify-between gap-2">
+                    <span>Martes a Domingo:</span>
+                    <span class="font-semibold text-ivory">11:30 – 18:30</span>
+                  </li>
+                  <li class="flex justify-between gap-2 text-ivory/60">
+                    <span>Lunes:</span>
+                    <span class="font-medium text-gold-light">Cerrado</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">Teléfono</h3>
+                <a href="tel:6566127819" class="text-lg font-bold text-ivory hover:text-gold transition-colors">
+                  656 612 7819
+                </a>
+                <p class="text-xs text-ivory/60 mt-1">Atención en sucursal y pedidos para recoger.</p>
+              </div>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row gap-3.5">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=El+Tragadero+C.+Constitucion+179-Sur+Centro+32000+Juarez+Chih"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm shadow-lg transition-all"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Cómo llegar en Google Maps
+              </a>
+              <a
+                href="tel:6566127819"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-crimson hover:bg-crimson-light text-ivory font-semibold text-sm border border-gold/40 shadow-lg transition-all"
+              >
+                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                Llamar al 656 612 7819
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-[#12100E] text-ivory/75 py-10 px-4 border-t border-gold/20">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-xl font-bold text-ivory">El Tragadero</span>
+        <p class="text-xs sm:text-sm text-ivory/60 mt-1">
+          C. Constitución 179-Sur, Zona Centro, 32000 Ciudad Juárez, Chih.
+        </p>
+      </div>
+      <div class="text-xs sm:text-sm space-y-1 sm:text-right">
+        <p>Tel: <a href="tel:6566127819" class="text-gold hover:underline font-medium">656 612 7819</a></p>
+        <p class="text-ivory/50">© 2026 El Tragadero. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript: Menú móvil y pestañas interactivas del menú -->
+  <script>
+    // Datos exactos del menú de El Tragadero
+    const menuData = [
+      {
+        id: 'entradas',
+        title: 'Entradas y Para Compartir',
+        items: [
+          { name: 'Orden de Graneados', desc: '', price: '$45 MXN' },
+          { name: 'Orden de Guacamole', desc: '', price: '$120 MXN' },
+          { name: 'Ensalada de Nopales', desc: '', price: '$120 MXN' },
+          { name: 'Banderilla de Queso', desc: 'Natural, chorizo, rajas o mixto', price: '$160 MXN', img: '381799BA-6157-4513-8982-E2DEDFB1E900.png' },
+          { name: 'Muletillas Dobladas y Bien Almidonadas', desc: 'Orden con carne, rajas o chorizo', price: '$165 MXN' }
+        ]
+      },
+      {
+        id: 'cortes',
+        title: 'Cortes',
+        items: [
+          { name: 'Pinchazo Hondo y Profundo', desc: 'Corte del #7', price: '$355 MXN' },
+          { name: 'Costillas al Estribo', desc: 'Costillas carrilleras', price: '$365 MXN' },
+          { name: 'Corte de T-Bone', desc: '', price: '$455 MXN', img: 'BAB0C617-8AD1-4FB9-A539-D561FDB7CF51.png' },
+          { name: 'Corte de Sirloin', desc: '', price: '$485 MXN' },
+          { name: 'Quite de Oro', desc: 'Corte rib eye', price: '$510 MXN' },
+          { name: 'Orden de Cabestro', desc: 'Corte de arrachera', price: '$510 MXN' }
+        ]
+      },
+      {
+        id: 'tacos',
+        title: 'Tacos ("Orden de Arrastre")',
+        items: [
+          { name: 'Orden de 4 Tacos de Sirloin', desc: 'Con papa asada y cebollitas', price: '$225 MXN' },
+          { name: 'Orden con Queso, Alambre, Tocino y Chorizo', desc: '', price: '$235 MXN' }
+        ]
+      },
+      {
+        id: 'especialidades',
+        title: 'Especialidades y Aves',
+        items: [
+          { name: 'Media Lagartijera', desc: 'Sopa de médula', price: '$335 MXN' },
+          { name: 'Criadillas a la Tienta', desc: '', price: '$335 MXN' },
+          { name: 'Toreo a la Verónica', desc: 'Pechuga asada a la mexicana', price: '$345 MXN' },
+          { name: 'Tiro de Mulillas', desc: 'Aguja de pollo', price: '$345 MXN' },
+          { name: 'Toreo por Chicuelinas', desc: 'Caldillo a la ranchera', price: '$360 MXN', img: 'F22E6F80-BAFD-4988-87EE-8A799A1A815B.png' },
+          { name: 'Divisa El "Tragadero"', desc: 'Codorniz a la mantequilla', price: '$360 MXN' }
+        ]
+      },
+      {
+        id: 'bebidas',
+        title: 'Bebidas',
+        items: [
+          { name: 'Tarro de Michelado', desc: '', price: '$45 MXN' },
+          { name: 'Cerveza', desc: '', price: '$75 MXN' }
+        ]
+      }
+    ];
+
+    const menuContainer = document.getElementById('menu-container');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    // Renderizar categorías filtradas
+    function renderMenu(filter = 'todo') {
+      menuContainer.innerHTML = '';
+      const filteredSections = filter === 'todo'
+        ? menuData
+        : menuData.filter(section => section.id === filter);
+
+      filteredSections.forEach(section => {
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'bg-white/70 rounded-2xl p-6 sm:p-8 shadow-sm border border-gold/25';
+
+        const itemsHtml = section.items.map(item => `
+          <div class="flex items-start justify-between gap-4 py-3.5 border-b border-gold/20 last:border-b-0">
+            <div class="flex items-start gap-3.5">
+              ${item.img ? `<img src="${item.img}" alt="${item.name}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shrink-0 border border-gold/30">` : ''}
+              <div>
+                <h4 class="font-semibold text-charcoal text-base sm:text-lg leading-snug">${item.name}</h4>
+                ${item.desc ? `<p class="text-sm text-charcoal/70 mt-0.5">${item.desc}</p>` : ''}
+              </div>
+            </div>
+            <span class="shrink-0 font-bold text-crimson text-base sm:text-lg whitespace-nowrap">${item.price}</span>
+          </div>
+        `).join('');
+
+        sectionEl.innerHTML = `
+          <div class="flex items-center justify-between mb-4 pb-2 border-b-2 border-crimson/80">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-crimson-dark">${section.title}</h3>
+          </div>
+          <div class="divide-y divide-transparent">
+            ${itemsHtml}
+          </div>
+        `;
+
+        menuContainer.appendChild(sectionEl);
+      });
+    }
+
+    // Eventos de las pestañas
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        tabButtons.forEach(b => {
+          b.className = 'tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-ivory-dark text-charcoal border border-gold/30 hover:border-crimson hover:text-crimson';
+        });
+        btn.className = 'tab-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-crimson text-ivory border border-gold/50 shadow-sm';
+
+        renderMenu(filter);
+      });
+    });
+
+    // Control del menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Inicializar menú completo al cargar
+    renderMenu('todo');
+  </script>
+</body>
+</html>
